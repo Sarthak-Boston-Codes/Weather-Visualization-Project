@@ -1,0 +1,139 @@
+/* Base gradient class*/
+.weather-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Clear/Sunny*/
+.weather-clear-day {
+  background: linear-gradient(180deg, 
+    #02b5fc 0%,   
+    #38c7ff 40%, 
+    #a0e6fd 70%,   
+    #e4f7fe 100%);  
+}
+
+/* Clear Night*/
+.weather-clear-night {
+  background: linear-gradient(180deg,
+    #0a0e27 0%,      
+    #1a2342 30%,     
+    #2c3e5f 60%,     
+    #3d5175 100%);  
+}
+
+/* Partly Cloudy*/
+.weather-partly-cloudy {
+  background: linear-gradient(180deg,
+    #A8C8EC 0%,
+    #B8D4E8 40%,
+    #C5D8E5 70%,
+    #D1E0E5 100%);
+}
+
+/* Cloudy/Overcast*/
+.weather-cloudy {
+  background: linear-gradient(180deg,
+    #8B95A1 0%,
+    #9EA7B3 35%,
+    #A9B2BC 65%,
+    #B5BDC6 100%);
+}
+
+/* Rainy*/
+.weather-rainy {
+  background: linear-gradient(180deg,
+    #4A5568 0%,
+    #5A6578 30%,
+    #6A7588 60%,
+    #7A8598 100%);
+}
+
+/* Mist/Fog*/
+.weather-mist {
+  background: linear-gradient(180deg,
+    #C0C7CF 0%,
+    #D0D5DB 35%,
+    #DDE1E6 65%,
+    #E8EAED 100%);
+}
+
+/* Cloud overlay */
+.clouds-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='200' cy='150' r='100'/%3E%3Ccircle cx='300' cy='150' r='130'/%3E%3Ccircle cx='400' cy='150' r='100'/%3E%3Ccircle cx='700' cy='180' r='80'/%3E%3Ccircle cx='800' cy='180' r='110'/%3E%3Ccircle cx='900' cy='180' r='90'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 1200px 300px;
+  animation: clouds 60s linear infinite;
+}
+
+@keyframes clouds {
+  from { transform: translateX(0); }
+  to { transform: translateX(-1200px); }
+}
+
+/* Rain anmtn */
+.rain-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  background-image: 
+    linear-gradient(180deg, transparent 89%, rgba(255,255,255,0.3) 90%, transparent 91%);
+  background-size: 100% 10px;
+  animation: rain 0.3s linear infinite;
+}
+
+@keyframes rain {
+  from { background-position: 0 0; }
+  to { background-position: 0 10px; }
+}
+
+/* gradient anmtn*/
+.weather-bg::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 50%, 
+    rgba(255,255,255,0.2) 0%, 
+    transparent 70%);
+  animation: shimmer 15s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+/* Cards Glass morphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card-dark {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth transition */
+* {
+  transition-property: background-color, background-image, opacity;
+  transition-duration: 1s;
+  transition-timing-function: ease-in-out;
+}
